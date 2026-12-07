@@ -11,8 +11,8 @@ This folder holds copy-paste patches until a full theme repo exists.
 **What it does**
 
 - Replaces the split pair of `.cwa-grid` blocks under **Shop Winter Essentials** with one merged `.cwa-grid.cw5-feature-grid` (fixes mobile 2-column orphans from 3+3 split).
-- Adds three `.cwa-card--mobile-extra` tiles (hidden at `min-width: 750px`).
-- Adds CSS to hide extras on desktop and center the 9th tile on mobile (no empty grid cell).
+- Adds three `.cwa-card--mobile-extra` tiles (tweed, oversized hoodie, zip vest) for **9 tiles total** on desktop (**3×3**) and mobile (**2-col**).
+- CSS centers the 9th tile on mobile only (odd 2-column count); desktop uses `repeat(3, …)` at `min-width: 750px`.
 
 **Deploy**
 

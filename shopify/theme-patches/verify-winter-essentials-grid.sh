@@ -26,12 +26,11 @@ fail=0
 [[ "$card_count" -eq 9 ]] || { echo "FAIL: expected 9 cards"; fail=1; }
 [[ "$extra_count" -eq 3 ]] || { echo "FAIL: expected 3 mobile-extra cards"; fail=1; }
 
-if grep -q 'cwa-card--mobile-extra' "$TMP" && grep -q '@media (min-width: 750px)' "$TMP"; then
-  if grep -q 'cwa-card--mobile-extra.*display: none' "$TMP" || grep -q '\.cwa-card--mobile-extra { display: none' "$TMP"; then
-    echo "desktop hide rule: found"
-  else
-    echo "WARN: mobile-extra desktop hide rule not found in HTML (may be in separate asset)"
-  fi
+if grep -q 'cwa-card--mobile-extra.*display: none' "$TMP" || grep -q '\.cwa-card--mobile-extra { display: none' "$TMP"; then
+  echo "FAIL: desktop must show all 9 tiles — remove mobile-extra display:none"
+  fail=1
+else
+  echo "desktop hide rule: absent (good — 9 tiles visible)"
 fi
 
 for handle in tweed-gold-button-jacket heavyweight-sunfade-oversized-hoodie 380-gsm-heavyweight-zip-vest; do

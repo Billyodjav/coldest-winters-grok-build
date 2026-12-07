@@ -19,10 +19,12 @@
 <a class="cwa-card cwa-card--mobile-extra" href="/products/380-gsm-heavyweight-zip-vest"><img src="//coldestwinters.com/cdn/shop/files/f5d72e94eea74f7b895c0d7ea8721929.webp?v=1796594659&amp;width=720" alt="Black Heavyweight Zip Vest with a printed white snowflake on the left chest" srcset="//coldestwinters.com/cdn/shop/files/f5d72e94eea74f7b895c0d7ea8721929.webp?v=1796594659&amp;width=352 352w, //coldestwinters.com/cdn/shop/files/f5d72e94eea74f7b895c0d7ea8721929.webp?v=1796594659&amp;width=720 720w" width="720" height="900" loading="lazy"><span>Heavyweight Zip Vest</span></a>
 </div>
 <style>
-/* CW winter essentials grid — merged single grid + mobile-only extras (Dec 2026) */
+/* CW winter essentials grid — single 9-tile grid (Dec 2026) */
 @media (min-width: 750px) {
-  .cwa .cwa-card--mobile-extra { display: none; }
-  .cwa .cw5-feature-grid { margin-bottom: 0; }
+  .cwa .cw5-feature-grid {
+    margin-bottom: 0;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 @media (max-width: 749px) {
   .cwa .cw5-feature-grid > .cwa-card:last-child:nth-child(odd) {
