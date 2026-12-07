@@ -13,9 +13,9 @@ fi
 
 shop_html=$(tail -c +"$((shop_start + 1))" "$TMP" | head -c 12000)
 
-grid_count=$(printf '%s' "$shop_html" | grep -o 'class="cwa-grid' | wc -l | tr -d ' ')
-card_count=$(printf '%s' "$shop_html" | grep -o 'class="cwa-card' | wc -l | tr -d ' ')
-extra_count=$(printf '%s' "$shop_html" | grep -o 'cwa-card--mobile-extra' | wc -l | tr -d ' ')
+grid_count=$(printf '%s' "$shop_html" | { grep -o 'class="cwa-grid' || true; } | wc -l | tr -d ' ')
+card_count=$(printf '%s' "$shop_html" | { grep -o 'class="cwa-card"' || true; } | wc -l | tr -d ' ')
+extra_count=$(printf '%s' "$shop_html" | { grep -o 'cwa-card--mobile-extra' || true; } | wc -l | tr -d ' ')
 
 echo "cwa-grid count in cwa-shop (first 12k): $grid_count (want 1)"
 echo "cwa-card count: $card_count (want 9)"
