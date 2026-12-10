@@ -135,10 +135,23 @@ If you are **looking for the same thing** (commerce + social + agents):
 
 ---
 
+## Social ad graphics tool
+
+Local Python pipeline that builds layout-driven social ads from live `products.json` (rembg cutouts, brand-safe copy, multi-size PNGs). **Does not post. Does not touch Shopify.**
+
+```bash
+pip install -r requirements.txt
+python make_ads.py --template all
+```
+
+→ [SOCIAL_ADS.md](./SOCIAL_ADS.md) · [docs/cw-social-ads-tool.md](./docs/cw-social-ads-tool.md)
+
 ## Repo map
 
 | Path | Contents |
 | --- | --- |
+| [SOCIAL_ADS.md](./SOCIAL_ADS.md) | Social ads tool — runbook + brand rules |
+| [docs/cw-social-ads-tool.md](./docs/cw-social-ads-tool.md) | Short tool status / quick start |
 | [docs/catalog-rollout.md](./docs/catalog-rollout.md) | Multi-platform counts, image policy, resume order |
 | [docs/founders-dashboard.md](./docs/founders-dashboard.md) | Ops UI prototype behavior |
 | [docs/account-governance.md](./docs/account-governance.md) | MAIN lock, dual-brand, lane rules |
